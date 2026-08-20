@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Gracious Chigome — Applied Data Scientist, Researcher, and Data Analyst." />
+  <title>Gracious Chigome | Portfolio</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg:#ffffff; --surface:#f6f8fb; --text:#162033; --muted:#5f6b7a;
+      --accent:#126b73; --accent-dark:#0c4f55; --border:#dde3ea;
+      --shadow:0 18px 45px rgba(22,32,51,.08);
+    }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.65;
+    }
+    a { color:inherit; }
+    .container { width:min(1120px,92%); margin:0 auto; }
+    .narrow { max-width:780px; }
+    .site-header {
+      position:sticky; top:0; z-index:10; background:rgba(255,255,255,.95);
+      border-bottom:1px solid var(--border); backdrop-filter:blur(10px);
+    }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; }
+    .brand {
+      width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
+      text-decoration:none; font-weight:800; color:white; background:var(--accent);
+    }
+    .nav-links { display:flex; gap:28px; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:600; }
+    .nav-links a:hover { color:var(--accent); }
+    .menu-toggle { display:none; background:none; border:0; font-size:1.5rem; }
+    .hero {
+      padding:96px 0 78px;
+      background:radial-gradient(circle at top right,rgba(18,107,115,.12),transparent 34%),linear-gradient(180deg,#fff,#f9fbfd);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.4fr .8fr; gap:72px; align-items:center; }
+    .eyebrow,.section-label { color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.16em; }
+    h1 { font-size:clamp(3.2rem,7vw,5.6rem); line-height:.98; margin:12px 0 18px; letter-spacing:-.05em; }
+    .hero h2 { font-size:clamp(1.25rem,3vw,2rem); margin:0 0 18px; font-weight:650; }
+    .hero-copy { font-size:1.1rem; color:var(--muted); max-width:700px; }
+    .hero-actions,.social-links,.card-actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    .hero-actions { margin-top:28px; } .social-links { margin-top:24px; }
+    .social-links a,.text-link { color:var(--accent-dark); font-weight:700; text-decoration:none; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:10px; text-decoration:none; font-weight:800; }
+    .btn.primary { background:var(--accent); color:white; } .btn.primary:hover { background:var(--accent-dark); }
+    .btn.secondary { border:1px solid var(--border); background:white; }
+    .profile-card { background:white; border:1px solid var(--border); border-radius:22px; padding:20px; box-shadow:var(--shadow); }
+    .photo-placeholder {
+      aspect-ratio:4/5; border-radius:16px; display:grid; place-items:center; text-align:center;
+      background:linear-gradient(145deg,#e8eef3,#f8fafc); color:#748091; font-weight:700;
+    }
+    .photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+}
+    .profile-card-copy { padding:18px 4px 2px; }
+    .profile-card-copy p { margin-bottom:0; color:var(--muted); }
+    .section { padding:86px 0; } .section.alt { background:var(--surface); }
+    .section h2 { font-size:clamp(2rem,4vw,3.25rem); margin:8px 0 18px; letter-spacing:-.03em; }
+    .section-intro { color:var(--muted); max-width:760px; margin-bottom:32px; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    .project-card {
+      background:white; border:1px solid var(--border); border-radius:18px; padding:28px;
+      box-shadow:0 8px 24px rgba(22,32,51,.04);
+    }
+    .project-card.featured { border-color:rgba(18,107,115,.35); }
+    .project-topline { display:flex; justify-content:space-between; gap:20px; color:var(--accent); font-weight:800; font-size:.82rem; }
+    .project-number { color:#9aa3af; }
+    .project-card h3 { font-size:1.45rem; line-height:1.25; margin:16px 0 12px; }
+    .project-card p { color:var(--muted); }
+    .metrics { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+    .metrics span {
+      background:var(--surface); border:1px solid var(--border); border-radius:999px;
+      padding:6px 10px; font-size:.82rem; font-weight:700;
+    }
+    .tools { font-size:.9rem; }
+    .skill-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .skill-grid>div,.research-panel { border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .skill-grid h3 { margin-top:0; }
+    .skill-grid p,.research-panel p { color:var(--muted); }
+    .note { font-size:.94rem; }
+    .contact-section { text-align:center; }
+    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:.92rem; text-align:center; }
+    @media(max-width:820px){
+      .hero-grid,.project-grid,.skill-grid{grid-template-columns:1fr}
+      .hero{padding-top:70px}.profile-card{max-width:460px}.menu-toggle{display:block}
+      .nav-links{
+        display:none; position:absolute; top:72px; left:0; right:0; padding:18px 4%;
+        background:white; border-bottom:1px solid var(--border); flex-direction:column;
+      }
+      .nav-links.open{display:flex}
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="#home">GC</a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+      <a href="#research">Research</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">DATA • RESEARCH • TECHNOLOGY</p>
+      <h1>Gracious Chigome</h1>
+      <h2>Applied Data Scientist | Researcher | Data Analyst</h2>
+      <p class="hero-copy">I use data, research, and technology to investigate complex problems, uncover meaningful patterns, and communicate insights that support better decisions.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn secondary"
+   href="Gracious Chigome Resume.pdf"
+   target="_blank"
+   rel="noopener">
+    View Résumé
+</a>
+      </div>
+      <div class="social-links">
+        <a href="#">GitHub</a>
+        <a href="https://www.linkedin.com/in/gracious-chigome-824275242/"
+   target="_blank"
+   rel="noopener noreferrer">LinkedIn</a>
+        <a href="#contact">Email</a>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="photo-placeholder"><img src="Gracious Headshot.JPG" alt="Gracious Chigome"></div>
+      <div class="profile-card-copy">
+        <strong>Open to opportunities in</strong>
+        <p>Data Analytics • Research • Bioinformatics • Research Data • Information Systems</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container narrow">
+    <p class="section-label">ABOUT</p>
+    <h2>Turning information into evidence and insight.</h2>
+    <p>My work sits at the intersection of data science, research, information management, and technology. I enjoy working with complex datasets, developing reproducible analytical workflows, building information systems, and translating technical results into clear findings.</p>
+    <p>My portfolio includes bioinformatics and metagenomics research, statistical analysis, machine learning, database-driven applications, and information systems projects.</p>
+  </div>
+</section>
+
+<section id="projects" class="section alt">
+  <div class="container">
+    <p class="section-label">FEATURED WORK</p>
+    <h2>Selected Projects</h2>
+    <p class="section-intro">Each project is presented as a case study: the question, the approach, the tools, and the results.</p>
+    <div class="project-grid">
+      <article class="project-card featured">
+        <div class="project-topline"><span>Bioinformatics • Research</span><span class="project-number">01</span></div>
+        <h3>Metagenomic Analysis of Antimicrobial Resistance Genes</h3>
+        <p>Investigated contaminated experimental-evolution metagenomes to characterize microbial communities, reconstruct MAGs, and examine antimicrobial resistance gene profiles.</p>
+        <div class="metrics"><span>16 metagenomic samples</span><span>MAG reconstruction</span><span>ARG profiling</span></div>
+        <p class="tools">FastQC • MultiQC • MEGAHIT • QUAST • Kraken2 • Krona • Prodigal • RGI • CARD</p>
+        <div class="card-actions"><a href="#" class="text-link">View Case Study →</a><a href="#" class="text-link">GitHub →</a></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline"><span>RNA-Seq • Bioinformatics</span><span class="project-number">02</span></div>
+        <h3>HOXA1 Knockdown Differential Gene Expression</h3>
+        <p>Built an RNA-seq analysis workflow to evaluate transcriptional changes following HOXA1 knockdown and identify enriched biological functions and pathways.</p>
+        <div class="metrics"><span>98.27% alignment</span><span>~81% gene assignment</span><span>1,711 DEGs</span></div>
+        <p class="tools">FastQC • Trimmomatic • HISAT2 • featureCounts • DESeq2 • g:Profiler</p>
+        <div class="card-actions"><a href="#" class="text-link">View Case Study →</a><a href="#" class="text-link">GitHub →</a></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline"><span>Software • Databases</span><span class="project-number">03</span></div>
+        <h3>Data-Driven Library Management & Analytics System</h3>
+        <p>Developed a database-backed library system with user management, catalogue operations, lending workflows, and analytics for loans, active borrowers, and frequently borrowed titles.</p>
+        <div class="metrics"><span>Role-based features</span><span>SQL analytics</span><span>Interactive dashboard</span></div>
+        <p class="tools">Python • Flask • MySQL • SQL • HTML/CSS • Jinja2 • Matplotlib</p>
+        <div class="card-actions"><a href="#" class="text-link">View Case Study →</a><a href="#" class="text-link">GitHub →</a></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline"><span>Machine Learning</span><span class="project-number">04</span></div>
+        <h3>Laptop Price Prediction</h3>
+        <p>Explored hardware characteristics associated with laptop pricing and compared predictive models for estimating price from technical specifications.</p>
+        <div class="metrics"><span>1,273 laptops</span><span>13 variables</span><span>Ridge R² ≈ 0.79</span></div>
+        <p class="tools">Python • Pandas • Scikit-learn • Ridge • Lasso • Random Forest • XGBoost</p>
+        <div class="card-actions"><a href="#" class="text-link">View Case Study →</a><a href="#" class="text-link">GitHub →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="container">
+    <p class="section-label">SKILLS</p><h2>Technical Toolkit</h2>
+    <div class="skill-grid">
+      <div><h3>Data & Analytics</h3><p>Python, R, SQL, statistical analysis, machine learning, data visualization, data cleaning</p></div>
+      <div><h3>Research</h3><p>Research design, literature review, quantitative analysis, scientific reporting, reproducible workflows</p></div>
+      <div><h3>Bioinformatics</h3><p>Linux, RNA-seq, metagenomics, taxonomic profiling, differential expression, functional enrichment</p></div>
+      <div><h3>Systems & Databases</h3><p>MySQL, MSSQL, database development, Flask, C#, .NET, information systems</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="section alt">
+  <div class="container">
+
+    <p class="section-label">RESEARCH</p>
+    <h2>Research & Scientific Communication</h2>
+
+    <p class="section-intro">
+      My research interests include bioinformatics, antimicrobial resistance,
+      metagenomics, data-driven evaluation, and the use of analytics to support
+      scientific, social, and organizational impact.
+    </p>
+
+    <!-- RAPS PRESENTATION -->
+    <div class="research-entry">
+
+      <div class="research-heading">
+        <div>
+          <span class="research-type">CONFERENCE PRESENTATION • 2026</span>
+
+          <h3>Research and Project Showcase (RAPS)</h3>
+
+          <p class="research-meta">
+            Clarkson University • Potsdam, New York • April 17, 2026
+          </p>
+        </div>
+
+        <span class="research-role">Researcher & Poster Presenter</span>
+      </div>
+
+      <div class="research-content">
+
+        <h4>
+          Metagenome sequences of unintended bacterial communities from a
+          <em>Pseudomonas fluorescens</em> experimental evolution study
+        </h4>
+
+        <p>
+          Presented research examining unintended bacterial communities identified
+          during a <em>Pseudomonas fluorescens</em> experimental evolution study.
+          The project used metagenomic and bioinformatics approaches to characterize
+          microbial communities, reconstruct metagenome-assembled genomes, and
+          investigate antimicrobial resistance gene profiles.
+        </p>
+
+        <p>
+          My contributions included data analysis, sequencing quality assessment,
+          metagenomic assembly, taxonomic profiling, genome reconstruction and
+          quality assessment, antimicrobial resistance analysis, interpretation
+          of findings, and manuscript preparation.
+        </p>
+
+        <p>
+          During RAPS, I presented and discussed the study's methodology, findings,
+          and implications with attendees. Questions and feedback from the showcase
+          helped our research team refine the interpretation and communication of
+          the results and contributed to the subsequent development of the manuscript.
+        </p>
+
+        <div class="research-highlights">
+          <div>
+            <strong>16</strong>
+            <span>Metagenomic Samples</span>
+          </div>
+
+          <div>
+            <strong>NSF</strong>
+            <span>Partially Funded Research</span>
+          </div>
+
+          <div>
+            <strong>NCBI</strong>
+            <span>Research Data Deposited</span>
+          </div>
+
+          <div>
+            <strong>Submitted</strong>
+            <span>Manuscript Status</span>
+          </div>
+        </div>
+
+        <div class="research-tools">
+          <strong>Research methods & tools:</strong>
+          FastQC • MultiQC • Kraken2 • MEGAHIT • QUAST • MetaBAT2 •
+          MaxBin2 • CONCOCT • DAS Tool • CheckM • Prodigal • RGI • CARD
+        </div>
+
+      </div>
+
+      <!-- RAPS PHOTOS -->
+      <div class="research-gallery">
+
+        <figure>
+          <img src="IMG_1541.jpeg"
+               alt="Research and Project Showcase presentation at Clarkson University">
+          <figcaption>
+            Presenting our metagenomics research at Clarkson University's
+            Research and Project Showcase.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="IMG_3158.jpeg"
+               alt="Research presentation at Clarkson University RAPS">
+          <figcaption>
+            Research presentation and scientific discussion during RAPS 2026.
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="research-publication">
+
+        <div>
+          <span class="publication-label">MANUSCRIPT</span>
+
+          <h4>
+            Metagenome sequences of unintended bacterial communities from a
+            <em>Pseudomonas fluorescens</em> experimental evolution study
+          </h4>
+
+          <p>
+            Manuscript submitted for publication. Raw metagenomic reads and
+            assemblies have been deposited in GenBank under NCBI BioProject
+            accession <strong>PRJNA1403613</strong>.
+          </p>
+
+          <p class="funding-note">
+            This research was partially supported by the National Science
+            Foundation (Award #2239197).
+          </p>
+        </div>
+
+        <a class="btn secondary"
+           href="RAPS METAGENOMICS_SFBedits (2).pdf"
+           target="_blank">
+          View Research Poster
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================= -->
+<!-- CAPITAL REGION STEM POSTER SHOWCASE -->
+<!-- ========================================= -->
+
+<div class="research-entry">
+
+    <div class="research-entry-header">
+
+        <p class="research-type">
+            CONFERENCE PRESENTATION • 2026
+        </p>
+
+        <h3>Capital Region STEM Poster Showcase</h3>
+
+        <p class="research-meta">
+            Hudson Valley Community College • Troy, New York • April 24, 2026
+        </p>
+
+        <p class="research-role">
+            Researcher &amp; Poster Presenter
+        </p>
+
+    </div>
+
+
+    <div class="research-description">
+
+        <h4>
+            Metagenome sequences of unintended bacterial communities from a
+            <em>Pseudomonas fluorescens</em> experimental evolution study
+        </h4>
+
+        <p>
+            Presented our metagenomics and antimicrobial resistance research
+            at the Capital Region STEM Poster Showcase to a broader STEM
+            audience. The presentation highlighted the computational analysis
+            of unintended bacterial communities identified during a
+            <em>Pseudomonas fluorescens</em> experimental evolution study.
+        </p>
+
+        <p>
+            I discussed our bioinformatics workflow, microbial community
+            characterization, metagenome-assembled genome analysis,
+            antimicrobial resistance gene profiling, and the interpretation
+            and scientific significance of our findings.
+        </p>
+
+        <p>
+            This presentation provided an additional opportunity to communicate
+            our research beyond the university and engage with students,
+            researchers, and members of the regional STEM community.
+        </p>
+
+    </div>
+
+
+    <!-- CAPITAL REGION CONFERENCE PHOTOS -->
+
+    <div class="research-gallery">
+
+        <figure>
+            <img
+                src="IMG_1630.JPG"
+                alt="Presenting metagenomics research at the Capital Region STEM Poster Showcase"
+            >
+            <figcaption>
+                Presenting our metagenomics research at the Capital Region
+                STEM Poster Showcase in Troy, New York.
+            </figcaption>
+        </figure>
+
+
+        <figure>
+            <img
+                src="IMG_TROY.JPG"
+                alt="Capital Region STEM Poster Showcase research presentation"
+            >
+            <figcaption>
+                Research presentation and scientific engagement at the
+                Capital Region STEM Poster Showcase.
+            </figcaption>
+        </figure>
+
+    </div>
+
+
+    <!-- SAME RESEARCH POSTER PRESENTED AT RAPS -->
+
+    <div class="research-actions">
+
+        <a
+            class="btn secondary"
+            href="RAPS METAGENOMICS_SFBedits (2).pdf"
+            target="_blank"
+            rel="noopener"
+        >
+            View Research Poster
+        </a>
+
+    </div>
+
+</div>
+
+<!-- END CAPITAL REGION STEM POSTER SHOWCASE -->
+
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+    <div class="container narrow">
+
+        <p class="section-label">CONTACT</p>
+        <h2>Let’s connect.</h2>
+
+        <p class="contact-copy">
+            I’m interested in opportunities involving data analysis, research,
+            research data, bioinformatics, database administration,
+            information systems, and related analytical work.
+        </p>
+
+        <div class="contact-links">
+
+            <a class="btn primary"
+               href="mailto:chigomg@clarkson.edu">
+                Email Me
+            </a>
+
+            <a class="btn secondary"
+               href="https://www.linkedin.com/in/gracious-chigome-824275242/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+        </div>
+
+        <div class="contact-details">
+
+            <p>
+                <strong>Professional Email:</strong>
+                <a href="mailto:chigomg@clarkson.edu">
+                    chigomg@clarkson.edu
+                </a>
+            </p>
+
+            <p>
+                <strong>Personal Email:</strong>
+                <a href="mailto:grachigome@gmail.com">
+                    grachigome@gmail.com
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer><div class="container"><p>© <span id="year"></span> Gracious Chigome. Built with HTML, CSS & JavaScript.</p></div></footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+    });
+  });
+</script>
+</body>
+</html>
